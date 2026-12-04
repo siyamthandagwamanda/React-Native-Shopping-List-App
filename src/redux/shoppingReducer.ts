@@ -1,0 +1,46 @@
+import { ADD_ITEM, DELETE_ITEM, EDIT_ITEM, ShoppingAction, TOGGLE_ITEM } from './actions';
+import { ShoppingState } from './types';
+
+const initialState: ShoppingState = {
+  items: [],
+};
+
+export default function shoppingReducer(
+  state: ShoppingState = initialState,
+  action: ShoppingAction
+): ShoppingState {
+  switch (action.type) {
+    case ADD_ITEM:
+      return {
+        ...state,
+        items: [...state.items, action.payload],
+      };
+
+    case EDIT_ITEM:
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === action.payload.id
+            ? { ...item, name: action.payload.name, quantity: action.payload.quantity }
+            : item
+        ),
+      };
+
+    case DELETE_ITEM:
+      return {
+        ...state,
+        items: state.items.filter((item) => item.id !== action.payload),
+      };
+
+    case TOGGLE_ITEM:
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === action.payload ? { ...item, purchased: !item.purchased } : item
+        ),
+      };
+
+    default:
+      return state;
+  }
+}
