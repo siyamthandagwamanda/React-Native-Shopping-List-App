@@ -1,4 +1,3 @@
-import shoppingReducer from '../redux/shoppingReducer';
 import {
   ADD_ITEM,
   addItem,
