@@ -9,7 +9,7 @@ export default function ShoppingList() {
   const items = useSelector((state: RootState) => state.items);
   const [message, setMessage] = useState('');
 
-
+ 
   const showMessage = (text: string) => {
     setMessage(text);
     setTimeout(() => setMessage(''), 2000);
@@ -50,13 +50,6 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     marginBottom: 12,
-  },
-  item: {
-    backgroundColor: '#fff',
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 8,
-    fontSize: 16,
   },
   empty: {
     textAlign: 'center',
