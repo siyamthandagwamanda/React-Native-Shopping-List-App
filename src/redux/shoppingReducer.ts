@@ -1,4 +1,12 @@
-import { ADD_ITEM, DELETE_ITEM, EDIT_ITEM, ShoppingAction, TOGGLE_ITEM } from './actions';
+import {
+  ADD_ITEM,
+  DELETE_ITEM,
+  EDIT_ITEM,
+  FINISH_SHOPPING,
+  SET_LEVEL,
+  ShoppingAction,
+  TOGGLE_ITEM,
+} from './actions';
 import { ShoppingState } from './types';
 
 const initialState: ShoppingState = {
@@ -39,6 +47,31 @@ export default function shoppingReducer(
           item.id === action.payload ? { ...item, purchased: !item.purchased } : item
         ),
       };
+
+    // Everything ticked in the shop goes home to the pantry, full
+    case FINISH_SHOPPING:
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.purchased && item.status !== 'inPantry'
+            ? { ...item, purchased: false, status: 'inPantry', level: 'full' }
+            : item
+        ),
+      };
+
+    // Update how much is left. Low or empty puts it back on the shopping list.
+    case SET_LEVEL: {
+      const { id, level } = action.payload;
+      const runningOut = level === 'low' || level === 'empty';
+      return {
+        ...state,
+        items: state.items.map((item) =>
+          item.id === id
+            ? { ...item, level: level, status: runningOut ? 'toBuy' : item.status }
+            : item
+        ),
+      };
+    }
 
     default:
       return state;
