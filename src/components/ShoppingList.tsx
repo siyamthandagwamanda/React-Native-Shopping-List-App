@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { RootState } from '../redux/store';
 import AddItemForm from './AddItemForm';
+import ShoppingItem from './ShoppingItem';
 
 export default function ShoppingList() {
   const items = useSelector((state: RootState) => state.items);
@@ -25,11 +26,7 @@ export default function ShoppingList() {
       <FlatList
         data={items}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <Text style={styles.item}>
-            {item.name} (x{item.quantity})
-          </Text>
-        )}
+        renderItem={({ item }) => <ShoppingItem item={item} showMessage={showMessage} />}
         ListEmptyComponent={<Text style={styles.empty}>Your list is empty.</Text>}
       />
     </View>
