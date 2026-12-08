@@ -18,7 +18,7 @@ export default function ShoppingItem({ item, showMessage }: Props) {
 
   const handleSave = () => {
     if (name.trim() === '') {
-      setError('Please enter an item name.');
+      setError("Item name can't be empty.");
       return;
     }
     const qty = parseInt(quantity, 10);
@@ -88,9 +88,13 @@ export default function ShoppingItem({ item, showMessage }: Props) {
         <View style={[styles.checkbox, item.purchased && styles.checkboxChecked]}>
           {item.purchased && <Text style={styles.tick}>✓</Text>}
         </View>
-        <Text style={[styles.name, item.purchased && styles.purchased]}>
-          {item.name} (x{item.quantity})
-        </Text>
+        <View>
+          <Text style={[styles.name, item.purchased && styles.purchased]}>{item.name}</Text>
+          <Text style={styles.qty}>Qty: {item.quantity}</Text>
+          {(item.level === 'low' || item.level === 'empty') && !item.purchased && (
+            <Text style={styles.lowTag}>Running low</Text>
+          )}
+        </View>
       </Pressable>
       <Pressable onPress={() => setIsEditing(true)} accessibilityRole="button">
         <Text style={styles.link}>Edit</Text>
@@ -138,6 +142,16 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 16,
+  },
+  qty: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 2,
+  },
+  lowTag: {
+    fontSize: 12,
+    color: '#b45309',
+    marginTop: 2,
   },
   purchased: {
     color: '#999',
