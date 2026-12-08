@@ -1,14 +1,19 @@
 import { useState } from 'react';
-import { SectionList, StyleSheet, Text, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { finishShopping } from '../redux/actions';
 import { RootState } from '../redux/store';
 import AddItemForm from './AddItemForm';
 import ProgressBar from './ProgressBar';
 import ShoppingItem from './ShoppingItem';
 
 export default function ShoppingList() {
-  const items = useSelector((state: RootState) => state.items);
+  const allItems = useSelector((state: RootState) => state.items);
   const [message, setMessage] = useState('');
+  const dispatch = useDispatch();
+
+  
+  const items = allItems.filter((item) => item.status !== 'inPantry');
 
 
   const toBuy = items.filter((item) => !item.purchased);
@@ -26,6 +31,11 @@ export default function ShoppingList() {
   const showMessage = (text: string) => {
     setMessage(text);
     setTimeout(() => setMessage(''), 2000);
+  };
+
+  const handleFinishShopping = () => {
+    dispatch(finishShopping());
+    showMessage(inCart.length + ' item(s) moved to your pantry');
   };
 
   return (
@@ -51,6 +61,17 @@ export default function ShoppingList() {
           </View>
         )}
         ListEmptyComponent={<Text style={styles.empty}>Your list is empty.</Text>}
+        ListFooterComponent={
+          inCart.length > 0 ? (
+            <Pressable
+              style={styles.finishButton}
+              onPress={handleFinishShopping}
+              accessibilityRole="button"
+            >
+              <Text style={styles.finishText}>Finish shopping</Text>
+            </Pressable>
+          ) : undefined
+        }
         stickySectionHeadersEnabled={false}
       />
     </View>
@@ -91,6 +112,19 @@ const styles = StyleSheet.create({
   sectionCount: {
     fontSize: 14,
     color: '#16a34a',
+  },
+  finishButton: {
+    backgroundColor: '#16a34a',
+    borderRadius: 8,
+    padding: 14,
+    alignItems: 'center',
+    marginTop: 8,
+    marginBottom: 24,
+  },
+  finishText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
   },
   empty: {
     textAlign: 'center',
